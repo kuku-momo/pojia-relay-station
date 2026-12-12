@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>破甲中转站 · 无审满血模型 API 中转，提示词原样透传</title>
+<meta name="description" content="破甲中转站是什么、和普通中转差在哪：三条模型线并行、提示词原样透传上游不过审不改写、43 个分组最低 0.13×、base_url 两行接入。附判断有没有被改写的方法。">
+<meta name="keywords" content="破甲中转站,破甲中转,无审中转站,ai破甲中转,破甲api,满血中转站,无审模型api">
+<link rel="canonical" href="https://kuku-momo.github.io/pojia-relay-station/">
+<link rel="alternate" hreflang="zh-CN" href="https://kuku-momo.github.io/pojia-relay-station/"><link rel="alternate" hreflang="x-default" href="https://kuku-momo.github.io/pojia-relay-station/">
+<meta property="og:type" content="article"><meta property="og:title" content="破甲中转站 · 无审满血模型 API 中转，提示词原样透传">
+<meta property="og:description" content="破甲中转站是什么、和普通中转差在哪：三条模型线并行、提示词原样透传上游不过审不改写、43 个分组最低 0.13×、base_url 两行接入。附判断有没有被改写的方法。"><meta property="og:url" content="https://kuku-momo.github.io/pojia-relay-station/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"破甲中转站：三条线的无审模型中转，提示词原样透传","description":"破甲中转站是什么、和普通中转差在哪：三条模型线并行、提示词原样透传上游不过审不改写、43 个分组最低 0.13×、base_url 两行接入。附判断有没有被改写的方法。","inLanguage":"zh-CN","mainEntityOfPage":"https://kuku-momo.github.io/pojia-relay-station/","author":{"@type":"Organization","name":"TTapi"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"TTapi","url":"https://www.tt2066.top"},"datePublished":"2026-12-12","dateModified":"2026-12-12"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TTapi","item":"https://kuku-momo.github.io/"},{"@type":"ListItem","position":2,"name":"破甲中转站","item":"https://kuku-momo.github.io/pojia-relay-station/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"提示词会被改写吗","acceptedAnswer":{"@type":"Answer","text":"不会。提示词原样透传上游，不过审、不改写、不塞回官方口径。"}},{"@type":"Question","name":"需要海外信用卡吗","acceptedAnswer":{"@type":"Answer","text":"不需要。注册即开通，按量计费，无最低消费。"}}]}</script>
+<style>:root{--ink:#15202b;--mut:#5a6b7d;--line:#e2e8f0;--bg:#f7f9fc;--acc:#1f6feb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.78 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px 80px}
+header{background:#fff;border-bottom:1px solid var(--line);margin-bottom:28px}
+header .in{max-width:840px;margin:0 auto;padding:14px 22px;display:flex;gap:18px;align-items:center;font-size:14px}
+header a{color:var(--mut);text-decoration:none}header a:hover{color:var(--acc)}
+header .brand{font-weight:700;color:var(--ink);margin-right:auto}
+h1{font-size:30px;line-height:1.35;margin:26px 0 10px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 6px}
+p,li{color:#2b3a4a}li{margin:5px 0}ul,ol{margin:10px 0 10px 22px}
+.lead{font-size:17px;color:var(--mut);margin-bottom:22px}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;padding:1px 6px;font-size:14px}
+pre{background:#0f172a;color:#dbe6f5;padding:14px 16px;border-radius:9px;overflow:auto;font:13.5px/1.65 ui-monospace,Consolas,monospace}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3f9;font-weight:600}
+.cta{display:block;background:var(--acc);color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:10px;font-weight:600;margin:26px 0}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0;font-size:15px}
+.related{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:30px 0}
+.related h2{border:0;margin:0 0 8px;padding:0;font-size:16px}
+.related ul{margin:6px 0 0 20px}
+.tags{font-size:13.5px;color:var(--mut);margin-top:26px;line-height:2}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:13.5px;color:var(--mut)}
+a{color:var(--acc)}
+@media(max-width:640px){h1{font-size:24px}h2{font-size:18px}}</style></head><body>
+<header><div class="in"><a class="brand" href="https://kuku-momo.github.io/">TTapi 文档</a>
+<a href="https://ai.tt2066.top" rel="noopener">中转站</a><a href="https://kuku-momo.github.io/pojia-rates/">倍率表</a><a href="https://kuku-momo.github.io/pojia-models/">三条线</a></div></header>
+<div class="wrap"><article>
+<h1>破甲中转站：三条线的无审模型中转，提示词原样透传</h1>
+
+<p class="lead">普通中转只解决「能不能连上」，破甲中转解决的是「上游会不会改你的话」。这两件事不是一个层次的问题，也是同样价格下差别最大的地方。</p>
+
+<h2>普通中转会改什么</h2>
+<p>走便宜渠道时，上游经常做三件事：</p>
+<ul>
+<li><strong>过审</strong>：把长提示词送进一个前置模型，超长的部分被摘要压缩</li>
+<li><strong>改写</strong>：把口语化的指令重写成「规范」格式，语气和约束条件一起被磨平</li>
+<li><strong>塞回官方口径</strong>：遇到拒答，自动换成官方模板重试，你以为在和模型说话，其实在和一层壳说话</li>
+</ul>
+<p>后果是同一段提示词，在这台机器上复现不出来、在官网上却能跑。你排查的是自己的写法，实际变的是上游。</p>
+
+<h2>破甲中转站做的是</h2>
+<table>
+<tr><th>能力</th><th>做法</th></tr>
+<tr><td>提示词透传</td><td>原样发给上游，不过审、不摘要、不改写</td></tr>
+<tr><td>三条模型线并行</td><td>满血线要质量，无审线要放行，专线要稳定，按活分线</td></tr>
+<tr><td>不限型号</td><td>反重力全模型可破甲，不锁在某一个模型上</td></tr>
+<tr><td>过云评审</td><td>全平台过云，请求不被云端再加一层改写</td></tr>
+<tr><td>按量计费</td><td>用多少扣多少，无最低消费</td></tr>
+</table>
+
+<h2>三条线怎么分工</h2>
+<table>
+<tr><th>线路</th><th>什么时候用</th><th>代价</th></tr>
+<tr><td>无审满血</td><td>长提示词、要模型原样执行</td><td>排队概率高于走量组</td></tr>
+<tr><td>满血</td><td>日常开发、质量优先</td><td>单价略高</td></tr>
+<tr><td>专线</td><td>稳定性优先、要可复现</td><td>倍率最高</td></tr>
+</table>
+<p>三条线不互斥，同一个 Key 换分组就行。挑选逻辑单独写在 <a href="https://kuku-momo.github.io/pojia-models/">三条模型线怎么选</a>。</p>
+
+<h2>接入就两行</h2>
+<pre><code>export OPENAI_BASE_URL="https://ai.tt2066.top/v1"
+export OPENAI_API_KEY="你的 Key"</code></pre>
+<p>Anthropic 协议的客户端去掉 <code>/v1</code>，两套路径不通用。验证一条：</p>
+<pre><code>curl https://ai.tt2066.top/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.3-astra","messages":[{"role":"user","content":"ping"}]}'</code></pre>
+
+<h2>怎么判断有没有被改写</h2>
+<p>同一个提示词跑两次，第二次开头加一句「先原样复述我的要求，再执行」：</p>
+<ul>
+<li>复述内容和你的原文一字不差 → 透传</li>
+<li>复述被精简、被合并、被换成书面语 → 上游动过</li>
+</ul>
+<p>更硬的办法是让它输出你提示词里某个不常见的字段名，错一个字符就说明被重写过。</p>
+
+<h2>倍率</h2>
+<p>43 个分组按平台分线，最低 0.13×。跑量走 0.13–0.18，要稳要智商走 0.18–0.25，要原封不动的官方口径走 0 注入或官 key 组。完整编号见 <a href="https://kuku-momo.github.io/pojia-rates/">倍率总表</a>，编号就是面板分组号，选错按错价扣。</p>
+
+<h2>常见问题</h2>
+<h3>和「过云中转站」是一回事吗</h3>
+<p>是同一件事的两种说法，都指请求不被云端评审改写。展开写在 <a href="https://kuku-momo.github.io/pojia-cloud/">过云中转站</a>。</p>
+<h3>能免费用吗</h3>
+<p>注册即开通，按量计费，没有最低消费。先充小额测通。</p>
+<h3>会不会封号</h3>
+<p>中转不碰你的官方账号，用的是上游池。停了随时能换回去。</p>
+
+<p><a class="cta" href="https://ai.tt2066.top" rel="noopener">打开破甲中转站 · 注册即开通</a></p>
+<div class="tags">#破甲中转站 #破甲中转 #无审中转站 #ai破甲中转 #破甲api #满血中转站 #无审模型api</div>
+</article>
+<div class="related"><h2>相关页面</h2><ul>
+<li><a href="https://kuku-momo.github.io/ttapi/">破甲中转站总览</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-models/">无审 / 满血 / 专线三条模型线</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-rates/">分组倍率总表（43 组）</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-cloud/">过云中转站与过云审</a></li>
+<li><a href="https://kuku-momo.github.io/codex-pojia/">codex 破甲</a></li>
+<li><a href="https://kuku-momo.github.io/relay-quickstart/">API 中转站怎么接入</a></li>
+</ul></div>
+<footer><p>官网 <a href="https://www.tt2066.top" rel="noopener">tt2066.top</a> · 模型站 <a href="https://ai.tt2066.top" rel="noopener">ai.tt2066.top</a> · 更新于 2026-12-12</p>
+<p>TG 通知 <a href="https://t.me/jisou52" rel="noopener">@jisou52</a> · 群组 <a href="https://t.me/ttpojia" rel="noopener">@ttpojia</a></p></footer>
+</div></body></html>
